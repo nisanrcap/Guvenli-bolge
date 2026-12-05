@@ -13,16 +13,19 @@ document.querySelectorAll("nav button").forEach((button) => {
 // Harita (başlangıç: Kocaeli)
 const map = L.map("map").setView([40.77, 29.38], 15);
 
-// Eski OpenStreetMap satırı yerine Google Haritalar katmanı:
-L.tileLayer("https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
-  maxZoom: 20,
-  subdomains: ["mt0", "mt1", "mt2", "mt3"],
-  attribution: "© Google Maps",
+// Haritalar katmanı:
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: "© OpenStreetMap",
 }).addTo(map);
+
+// Bölge ve konum çizimleri için katman
+const layer = L.layerGroup().addTo(map);
 
 let timer;
 let drawing = false;
 const device = () => $("deviceName").value.trim();
+
 
 async function api(path, body) {
   const response = await fetch("/api" + path, {
