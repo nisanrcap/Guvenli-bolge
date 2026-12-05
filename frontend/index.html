@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Güvenli Bölge | Canlı Takip</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><span>G</span> Güvenli Bölge</div>
+    <p class="menu-title">TAKİP PANELİ</p>
+    <nav>
+      <button class="active" data-panel="live">Canlı takip</button>
+      <button data-panel="zones">Güvenli bölgeler</button>
+      <button data-panel="sim">Konum simülatörü</button>
+      <button data-panel="alerts">Uyarı geçmişi</button>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Canlı Konum Takibi</h1>
+
+    <div class="content">
+      <section class="card map-card">
+        <h2>Cihazın anlık konumu ve güvenli alanlar</h2>
+        <div id="map"></div>
+        <p id="status">Henüz konum alınmadı</p>
+      </section>
+
+      <div class="panels">
+        <section class="card panel active" id="live">
+          <h2>Canlı takip</h2>
+          <label>API anahtarı <input id="apiKey" type="password"></label>
+          <label>Cihaz adı <input id="deviceName" value="child-demo"></label>
+          <button class="primary" id="connect">Bağlan</button>
+        </section>
+
+        <section class="card panel" id="zones">
+          <h2>Güvenli bölgeler</h2>
+          <label>Bölge adı <input id="zoneName" placeholder="Ev, okul"></label>
+          <label>Yarıçap (m) <input id="radius" type="number" value="300"></label>
+          <button class="primary" id="addZone">Haritada çiz</button>
+        </section>
+
+        <section class="card panel" id="sim">
+          <h2>Konum simülatörü</h2>
+          <label>Enlem <input id="lat" type="number" step="any" value="40.77"></label>
+          <label>Boylam <input id="lon" type="number" step="any" value="29.38"></label>
+          <button class="primary" id="send">Konumu gönder</button>
+        </section>
+
+        <section class="card panel" id="alerts">
+          <h2>Uyarı geçmişi</h2>
+          <ul id="alertList"><li>Bölge geçişleri burada görünür.</li></ul>
+        </section>
+
+        <section class="card panel" id="results">
+          <h2>Deney sonuçları</h2>
+          <button class="primary" id="runTest">Testi çalıştır</button>
+          <pre id="output"></pre>
+          <button id="downloadCsv">CSV indir</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="uygulama.js"></script>
+</body>
+</html>

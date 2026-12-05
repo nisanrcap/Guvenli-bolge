@@ -1,0 +1,82 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #2d3748;
+}
+
+/* Sol menü */
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #222d3d;
+  color: #a9b4c2;
+  padding-top: 24px;
+}
+.logo { color: #fff; font-size: 18px; font-weight: 700; padding: 0 24px; }
+.logo span { background: #3b7ddd; border-radius: 8px; padding: 6px 12px; margin-right: 8px; }
+.menu-title { font-size: 11px; font-weight: 700; padding: 40px 24px 12px; }
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: inherit;
+  font: inherit;
+  padding: 14px 24px;
+  cursor: pointer;
+}
+nav button.active, nav button:hover { background: #2c394b; color: #fff; border-left-color: #3b7ddd; }
+.privacy { margin-top: auto; padding: 20px 24px; font-size: 12px; }
+
+/* Ana alan */
+main { flex: 1; min-width: 0; padding: 28px 32px; }
+h1 { font-size: 26px; }
+h2 { font-size: 16px; }
+.subtitle { color: #718096; margin: 4px 0 20px; }
+.content { display: grid; grid-template-columns: 1fr 360px; gap: 24px; align-items: start; }
+.card { background: #fff; border: 1px solid #e6eaf0; border-radius: 8px; padding: 20px; }
+#map { height: 62vh; background: #e8edf3; border-radius: 6px; margin: 14px 0; }
+#status { font-size: 13px; color: #718096; }
+
+/* Sağ panel */
+.panel { display: none; }
+.panel.active { display: block; }
+label { display: block; font-size: 13px; font-weight: 600; margin-top: 14px; }
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border: 1px solid #dbe1e8;
+  border-radius: 6px;
+  font: inherit;
+}
+.panel button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px;
+  background: #fff;
+  border: 1px solid #dbe1e8;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+.panel button.primary { background: #3b7ddd; border-color: #3b7ddd; color: #fff; font-weight: 600; }
+ul { list-style: none; margin-top: 12px; font-size: 14px; }
+li { padding: 8px 0; border-bottom: 1px solid #edf0f4; }
+pre { margin-top: 12px; font-size: 12px; white-space: pre-wrap; }
+
+/* Küçük ekran */
+@media (max-width: 900px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; padding-bottom: 12px; }
+  .content { grid-template-columns: 1fr; }
+}
